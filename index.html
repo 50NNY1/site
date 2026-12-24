@@ -10,15 +10,17 @@
     img { max-width: 100%; display: block; }
     .band-header { display: flex; justify-content: center; margin: 0 0 2rem; }
     .band-logo { width: min(100%, 38rem); max-height: 18rem; object-fit: contain; }
-    .layout { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; align-items: start; }
-    .info-column { min-width: 0; }
+    .layout { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 3rem; align-items: start; }
+    .info-column { min-width: 0; max-width: 22rem; position: sticky; top: 2rem; }
     .info-section { margin-bottom: 3rem; }
     .info-section p { margin: 0 0 0.5rem; }
-    .media-column { min-width: 0; }
-    .photo { margin-bottom: 2rem; }
-    iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; margin-bottom: 2rem; }
+    .media-column { min-width: 0; width: 32rem; }
+    .photo { margin: 0 auto 2rem; max-width: 32rem; }
+    iframe { display: block; width: 100%; max-width: 32rem; aspect-ratio: 16 / 9; border: 0; margin: 0 auto 2rem; }
     @media (max-width: 700px) {
-      .layout { grid-template-columns: 1fr; }
+      .layout { grid-template-columns: 1fr; justify-items: center; }
+      .info-column { width: min(100%, 22rem); text-align: center; }
+      .media-column { width: min(100%, 32rem); }
     }
   </style>
 </head>
@@ -35,8 +37,6 @@
         <p><a href="https://song.link/Builder">builder (2025, final hot desert)</a></p>
         <p><a href="https://song.link/inever">i never said i didn't mean it (2025, final hot desert)</a></p>
         <p><a href="https://album.link/fotms">title flight of the mucus seed (2023, tears in the rain)</a></p>
-        <br>
-        <p><a href="https://www.nts.live/find?q=wounder&type=all">mixes (2026 - )</a></p>
       </section>
 
       <section class="info-section">
