@@ -24,12 +24,12 @@
       body { display: flex; flex-direction: column; padding: 1.5rem 1rem; margin: 0 auto; overflow-x: hidden; }
       .layout, .info-column, .media-column { width: 100%; max-width: 100%; min-width: 0; overflow-x: hidden; }
       .layout { display: contents; text-align: center; }
-      .band-header { order: 1; }
+      .band-header { order: 1; container-type: inline-size; }
       .info-column { position: static; padding: 0; margin: 0 auto 1.5rem; order: 3; }
       .media-column { display: contents; }
       .media-column > .photo:first-child { order: 2; }
       .media-column > .photo:not(:first-child), .media-column > iframe { order: 4; }
-      .header-links { width: 100%; flex-wrap: nowrap; white-space: nowrap; gap: 4px; font-size: 10px; }
+      .header-links { width: 100%; justify-content: space-between; flex-wrap: nowrap; white-space: nowrap; gap: 0; font-size: clamp(10px, 3.2vw, 12px); font-size: clamp(10px, 3.3cqi, 22px); }
       .photo, img, iframe { width: 100%; max-width: 100%; height: auto; display: block; margin: 0 auto 1.5rem; }
       iframe.soundcloud-embed { height: 166px; }
       .info-column ul, .info-column p { padding-left: 0; list-style: none; }
@@ -52,15 +52,6 @@
   <main class="layout">
     <aside class="info-column">
       <section class="info-section">
-        <h3 style = "font-weight: normal;">&bull; releases</h3>
-        <p>repressor (2027, final hot desert)</p>
-        <p><a href="https://song.link/ECIUA">endless coil into upward abyss (2026, final hot desert)</a></p>
-        <p><a href="https://song.link/Builder">builder (2025, final hot desert)</a></p>
-        <p><a href="https://song.link/inever">i never said i didn't mean it (2025, final hot desert)</a></p>
-        <p><a href="https://album.link/fotms">title flight of the mucus seed (2023, tears in the rain)</a></p>
-      </section>
-
-      <section class="info-section">
         <h3 style = "font-weight: normal;">&bull; dates</h3>
         <p><a href="https://ra.co/events/2589664?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAdGRleAV0hNdleHRuA2FlbQExAHBkb2YCZmRpZBZRLwSfMAEkfng90ijmhL6f0JARdG0Kc3J0YwZhcHBfaWQPMTI0MDI0NTc0Mjg3NDE0AAGniIoFePYcyxFk32x-Sm9AQn-gt-HePcHRayPVWajjUEggqvEql-wwXylcsdg_aem_meKIEXuaAIlZWnEenBc37g">
           15/01/27, venue mot, london</a></p>
@@ -69,6 +60,15 @@
         <p>(tba) april, ormside, london</a></p>
         <p>(tba) june 2027, haute loire, france</a></p>
         <p>(tba) june 2027, prague, czechia</a></p>
+      </section>
+
+      <section class="info-section">
+        <h3 style = "font-weight: normal;">&bull; releases</h3>
+        <p>repressor (2027, final hot desert)</p>
+        <p><a href="https://song.link/ECIUA">endless coil into upward abyss (2026, final hot desert)</a></p>
+        <p><a href="https://song.link/Builder">builder (2025, final hot desert)</a></p>
+        <p><a href="https://song.link/inever">i never said i didn't mean it (2025, final hot desert)</a></p>
+        <p><a href="https://album.link/fotms">title flight of the mucus seed (2023, tears in the rain)</a></p>
       </section>
 
       <nav class="info-section" aria-label="Links">
