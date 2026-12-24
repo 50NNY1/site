@@ -25,10 +25,13 @@
       .layout, .info-column, .media-column { width: 100%; max-width: 100%; min-width: 0; overflow-x: hidden; }
       .layout { display: contents; text-align: center; }
       .band-header { order: 1; container-type: inline-size; }
-      .info-column { position: static; padding: 0; margin: 0 auto 1.5rem; order: 3; }
+      .info-column { display: contents; }
+      .info-column > .info-section:first-child { order: 3; }
+      .info-column > .info-section:nth-child(2) { order: 4; }
+      .info-column > nav { order: 6; }
       .media-column { display: contents; }
       .media-column > .photo:first-child { order: 2; }
-      .media-column > .photo:not(:first-child), .media-column > iframe { order: 4; }
+      .media-column > .photo:not(:first-child), .media-column > iframe { order: 5; }
       .header-links { width: 97%; justify-content: space-between; flex-wrap: nowrap; white-space: nowrap; gap: 0; font-size: clamp(10px, 3.2vw, 12px); font-size: clamp(10px, 3.3cqi, 22px); }
       .photo, img, iframe { width: 100%; max-width: 100%; height: auto; display: block; margin: 0 auto 1.5rem; }
       iframe.soundcloud-embed { height: 166px; }
