@@ -149,7 +149,7 @@
       window.clearTimeout(fallback);
       document.body.classList.remove("preload");
     };
-    const fallback = window.setTimeout(revealPage, 3000);
+    const fallback = window.setTimeout(revealPage, 1700);
 
     if (pending === 0) {
       revealPage();
