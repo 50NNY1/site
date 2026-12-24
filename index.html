@@ -10,8 +10,9 @@
   <meta property="og:image" content="https://wounder.org/wounder%20logo%20inverted.png">
   <meta name="twitter:card" content="summary_large_image">
   <style>
+    :root { --desktop-base-size: 17px; }
     *, *::before, *::after { box-sizing: border-box; }
-    body { background: white; color: black; font-family: "Times New Roman", serif; max-width: 70rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.4; }
+    body { background: white; color: black; font-family: "Times New Roman", serif; max-width: 70rem; margin: 0 auto 2rem; padding: 0 1rem; line-height: 1.4; }
     a { color: black; }
     img { max-width: 100%; display: block; }
     .band-header { display: flex; flex-direction: column; align-items: center; margin: 0 0 2rem; }
@@ -26,9 +27,10 @@
     iframe { display: block; width: 100%; max-width: 32rem; aspect-ratio: 16 / 9; border: 0; margin: 0 auto 2rem; }
     iframe.soundcloud-embed { height: 166px; aspect-ratio: auto; }
     @media (min-width: 701px) {
-      body { max-width: 64rem; font-size: 1rem; }
-      .layout { width: 100%; max-width: 60rem; margin: 0 auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
-      .band-logo { width: min(100%, 40rem); max-height: 20rem; }
+      html { font-size: var(--desktop-base-size); }
+      body { max-width: 66rem; font-size: 1.05rem; }
+      .layout { width: 100%; max-width: 62rem; margin: 0 auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+      .band-logo { width: min(100%, 42rem); max-height: 21rem; }
       .info-column { max-width: 28rem; }
       .media-column { width: 100%; }
       .photo, iframe { width: 100%; max-width: 100%; }
