@@ -13,6 +13,8 @@
     :root { --desktop-base-size: 16.5px; }
     *, *::before, *::after { box-sizing: border-box; }
     body { background: white; color: black; font-family: "Times New Roman", serif; max-width: 70rem; margin: 0 auto 2rem; padding: 0 1rem; line-height: 1.4; }
+    body.preload { opacity: 0; }
+    body { transition: opacity 0.25s ease; }
     a { color: black; }
     img { max-width: 100%; display: block; }
     .band-header { display: flex; flex-direction: column; align-items: center; margin: 0 0 2rem; }
@@ -66,7 +68,7 @@
     }
   </style>
 </head>
-<body>
+<body class="preload">
   <header class="band-header">
     <img class="band-logo" src="Wounder Transparent Logo Black(1).png" alt="Wounder">
     <nav class="header-links" aria-label="Music platforms">
@@ -129,5 +131,31 @@
       <iframe src="https://www.youtube.com/embed/8s1JufLCOFg" title="" allowfullscreen></iframe>
     </div>
   </main>
+  <script>
+    const images = Array.from(document.images);
+    let pending = images.filter((img) => !img.complete).length;
+    const revealPage = () => {
+      window.clearTimeout(fallback);
+      document.body.classList.remove("preload");
+    };
+    const fallback = window.setTimeout(revealPage, 3000);
+
+    if (pending === 0) {
+      revealPage();
+    } else {
+      images.forEach((img) => {
+        if (img.complete) return;
+        let settled = false;
+        const onSettled = () => {
+          if (settled) return;
+          settled = true;
+          pending -= 1;
+          if (pending === 0) revealPage();
+        };
+        img.addEventListener("load", onSettled, { once: true });
+        img.addEventListener("error", onSettled, { once: true });
+      });
+    }
+  </script>
 </body>
 </html>
