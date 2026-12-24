@@ -54,13 +54,13 @@
       .info-column > .info-section:first-child { order: 3; }
       .info-column > .info-section:nth-child(2) { order: 4; }
       .info-column > .info-section:nth-child(3) { order: 6; }
-      .info-column > .info-section:nth-child(4) { order: 7; }
-      .info-column > nav { order: 8; }
+      .info-column > .info-section:nth-child(4) { order: 10; }
+      .info-column > nav { order: 11; }
       .media-column { display: contents; }
       .media-column > .photo:first-child { order: 2; }
       .media-column > .photo:not(:first-child), .media-column > iframe { order: 5; }
       .media-column > .photo-caption { order: 5; margin: -0.5rem auto 1rem; }
-      .media-column > iframe ~ .photo:not(:first-child), .media-column > iframe ~ .photo-caption { order: 7; }
+      .media-column > iframe ~ .photo:not(:first-child), .media-column > iframe ~ .photo-caption, .media-column > .photo.artwork, .media-column > .photo-caption.artwork { order: 9; }
       .header-links { width: 97%; justify-content: space-between; flex-wrap: nowrap; white-space: nowrap; gap: 0; font-size: clamp(10px, 3.2vw, 12px); font-size: clamp(10px, 3.3cqi, 22px); }
       .photo, img, iframe { width: 100%; max-width: 100%; height: auto; display: block; margin: 0 auto 1.5rem; }
       iframe.soundcloud-embed { height: 166px; }
@@ -129,14 +129,14 @@
 
     <div class="media-column">
       <img class="photo" src="to replace_top pic.jpg" alt="">
-      <img class="photo" src="John_Martin_-_The_Creation_of_Light_c1827_(mezzotint)_-_(MeisterDrucke-644501).jpg" alt="">
-      <p class="photo-caption">John Martin (1825), The Creation of Light.</p>
+      <img class="photo artwork" src="John_Martin_-_The_Creation_of_Light_c1827_(mezzotint)_-_(MeisterDrucke-644501).jpg" alt="">
+      <p class="photo-caption artwork">John Martin (1825), The Creation of Light.</p>
       <img class="photo" src="1.png" alt="">
       <iframe src="https://www.youtube.com/embed/8s1JufLCOFg" title="" allowfullscreen></iframe>
-      <img class="photo" src="Dowland-Songes-imslp-ASH-copy.jpg" alt="">
-      <p class="photo-caption">John Downland (1597), The First Book of Songs.</p>
-      <img class="photo" src="coin.png" alt="">
-      <p class="photo-caption">Netherlandish Metalwork (15th century), Plate with Pelican in her Piety.</p>
+      <img class="photo artwork" src="Dowland-Songes-imslp-ASH-copy.jpg" alt="">
+      <p class="photo-caption artwork">John Downland (1597), The First Book of Songs.</p>
+      <img class="photo artwork" src="coin.png" alt="">
+      <p class="photo-caption artwork">Netherlandish Metalwork (15th century), Plate with Pelican in her Piety.</p>
 
 
     </div>
