@@ -9,8 +9,9 @@
     body { background: white; color: black; font-family: "Times New Roman", serif; max-width: 70rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.4; }
     a { color: black; }
     img { max-width: 100%; display: block; }
-    .band-header { display: flex; justify-content: center; margin: 0 0 2rem; }
+    .band-header { display: flex; flex-direction: column; align-items: center; margin: 0 0 2rem; }
     .band-logo { width: min(100%, 38rem); max-height: 18rem; object-fit: contain; }
+    .header-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
     .layout { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 3rem; align-items: start; }
     .info-column { min-width: 0; max-width: 22rem; position: sticky; top: 2rem; }
     .info-section { margin-bottom: 3rem; }
@@ -33,6 +34,14 @@
 <body>
   <header class="band-header">
     <img class="band-logo" src="wounder logo inverted.png" alt="Wounder">
+    <nav class="header-links" aria-label="Music platforms">
+      <a href="https://open.spotify.com/artist/0d8b1YHXtpdqPSTKA00WAX?si=JN4xOFp0RN6OsfUXtq12ig">&bull; spotify</a>
+      <a href="https://music.apple.com/gb/artist/wounder/1662142529">&bull; apple music</a>
+      <a href="https://soundcloud.com/wounder00">&bull; soundcloud</a>
+      <a href="https://wounder00.bandcamp.com/music">&bull; bandcamp</a>
+      <a href="https://www.instagram.com/__wounder">&bull; instagram</a>
+      <a href="https://youtube.com/@wounder00?si=sAOxNVOzxNMnMEqZ">&bull; youtube</a>
+    </nav>
   </header>
 
   <main class="layout">
@@ -59,8 +68,6 @@
 
       <nav class="info-section" aria-label="Links">
         <p><a href="mailto:mgmt@wounder.org">email</a></p>
-        <p><a href="https://www.instagram.com/__wounder">instagram</a></p>
-        <p><a href="https://youtube.com/@wounder00?si=sAOxNVOzxNMnMEqZ">youtube</a></p>
       </nav>
     </aside>
 
