@@ -25,6 +25,14 @@
     .photo { margin: 0 auto 2rem; max-width: 32rem; }
     iframe { display: block; width: 100%; max-width: 32rem; aspect-ratio: 16 / 9; border: 0; margin: 0 auto 2rem; }
     iframe.soundcloud-embed { height: 166px; aspect-ratio: auto; }
+    @media (min-width: 701px) {
+      body { max-width: 80rem; font-size: 1.1rem; }
+      .layout { width: 100%; max-width: 75rem; margin: 0 auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+      .band-logo { width: min(100%, 48rem); max-height: 22rem; }
+      .info-column { max-width: 28rem; }
+      .media-column { width: 100%; }
+      .photo, iframe { width: 100%; max-width: 100%; }
+    }
     @media (max-width: 700px) {
       body { display: flex; flex-direction: column; padding: 1.5rem 1rem; margin: 0 auto; overflow-x: hidden; }
       .layout, .info-column, .media-column { width: 100%; max-width: 100%; min-width: 0; overflow-x: hidden; }
