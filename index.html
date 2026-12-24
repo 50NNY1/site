@@ -21,10 +21,15 @@
     iframe { display: block; width: 100%; max-width: 32rem; aspect-ratio: 16 / 9; border: 0; margin: 0 auto 2rem; }
     iframe.soundcloud-embed { height: 166px; aspect-ratio: auto; }
     @media (max-width: 700px) {
-      body { padding: 1.5rem 1rem; margin: 0 auto; overflow-x: hidden; }
+      body { display: flex; flex-direction: column; padding: 1.5rem 1rem; margin: 0 auto; overflow-x: hidden; }
       .layout, .info-column, .media-column { width: 100%; max-width: 100%; min-width: 0; overflow-x: hidden; }
-      .layout { margin: 0 auto; grid-template-columns: 1fr; justify-items: center; text-align: center; }
-      .info-column { position: static; padding: 0; margin: 0 auto 1.5rem; }
+      .layout { display: contents; text-align: center; }
+      .band-header { order: 1; }
+      .info-column { position: static; padding: 0; margin: 0 auto 1.5rem; order: 3; }
+      .media-column { display: contents; }
+      .media-column > .photo:first-child { order: 2; }
+      .media-column > .photo:not(:first-child), .media-column > iframe { order: 4; }
+      .header-links { width: 100%; flex-wrap: nowrap; white-space: nowrap; gap: 4px; font-size: 10px; }
       .photo, img, iframe { width: 100%; max-width: 100%; height: auto; display: block; margin: 0 auto 1.5rem; }
       iframe.soundcloud-embed { height: 166px; }
       .info-column ul, .info-column p { padding-left: 0; list-style: none; }
