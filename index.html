@@ -24,6 +24,7 @@
     .info-column { min-width: 0; max-width: 22rem; position: sticky; top: 2rem; }
     .info-section { margin-bottom: 3rem; }
     .info-section p { margin: 0 0 0.5rem; }
+    .info-column nav a { font-size: 1.17em; }
     .mailing-form { display: flex; flex-direction: column; width: 100%; }
     .mailing-form label { margin-bottom: 0.5rem; }
     .mailing-form input { width: 100%; height: 2.2rem; margin-bottom: 0.6rem; border: 1px solid #333; border-radius: 0; font: inherit; }
@@ -32,6 +33,7 @@
     .mailing-form button:hover { background: black; color: white; }
     .media-column { min-width: 0; width: 32rem; }
     .photo { margin: 0 auto 2rem; max-width: 32rem; }
+    .photo-caption { width: 100%; margin: -1rem auto 1rem; text-align: left; font-size: 0.8rem; }
     iframe { display: block; width: 100%; max-width: 32rem; aspect-ratio: 16 / 9; border: 0; margin: 0 auto 2rem; }
     iframe.soundcloud-embed { height: 166px; aspect-ratio: auto; }
     @media (min-width: 701px) {
@@ -57,6 +59,7 @@
       .media-column { display: contents; }
       .media-column > .photo:first-child { order: 2; }
       .media-column > .photo:not(:first-child), .media-column > iframe { order: 5; }
+      .media-column > .photo-caption { order: 5; margin: -0.5rem auto 1rem; }
       .header-links { width: 97%; justify-content: space-between; flex-wrap: nowrap; white-space: nowrap; gap: 0; font-size: clamp(10px, 3.2vw, 12px); font-size: clamp(10px, 3.3cqi, 22px); }
       .photo, img, iframe { width: 100%; max-width: 100%; height: auto; display: block; margin: 0 auto 1.5rem; }
       iframe.soundcloud-embed { height: 166px; }
@@ -125,10 +128,13 @@
 
     <div class="media-column">
       <img class="photo" src="to replace_top pic.jpg" alt="">
+      <img class="photo" src="John_Martin_-_The_Creation_of_Light_c1827_(mezzotint)_-_(MeisterDrucke-644501).jpg" alt="">
+      <p class="photo-caption">John Martin (1825), The Creation of Light.</p>
       <img class="photo" src="1.png" alt="">
-
-      <!-- swap VIDEO_ID for the code after v= in the YouTube link -->
       <iframe src="https://www.youtube.com/embed/8s1JufLCOFg" title="" allowfullscreen></iframe>
+      <img class="photo" src="Dowland-Songes-imslp-ASH-copy.jpg" alt="">
+      <p class="photo-caption">John Downland (1597), The First Book of Songs.</p>
+
     </div>
   </main>
   <script>
