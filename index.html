@@ -17,9 +17,9 @@
     body { transition: opacity 0.25s ease; }
     a { color: black; }
     img { max-width: 100%; display: block; }
-    .band-header { display: flex; flex-direction: column; align-items: center; margin: 0 0 2rem; }
+    .band-header { display: flex; flex-direction: column; align-items: center; }
     .band-logo { width: min(100%, 38rem); max-height: 18rem; object-fit: contain; }
-    .header-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+    .header-links { position: sticky; top: 0; z-index: 10; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; margin: 0.5rem auto 2rem; background: white; }
     .layout { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 3rem; align-items: start; }
     .info-column { min-width: 0; max-width: 22rem; position: sticky; top: 2rem; }
     .info-section { margin-bottom: 3rem; }
@@ -50,6 +50,7 @@
       .layout, .info-column, .media-column { width: 100%; max-width: 100%; min-width: 0; overflow-x: hidden; }
       .layout { display: contents; text-align: center; }
       .band-header { order: 1; container-type: inline-size; }
+      .header-links { order: 2; }
       .info-column { display: contents; }
       .info-column > .info-section:first-child { order: 3; }
       .info-column > .info-section:nth-child(2) { order: 4; }
@@ -75,15 +76,15 @@
 <body class="preload">
   <header class="band-header">
     <img class="band-logo" src="Wounder Transparent Logo Black(1).png" alt="Wounder">
-    <nav class="header-links" aria-label="Music platforms">
+  </header>
+  <nav class="header-links" aria-label="Music platforms">
       <a href="https://open.spotify.com/artist/0d8b1YHXtpdqPSTKA00WAX?si=JN4xOFp0RN6OsfUXtq12ig">spotify</a>
       <a href="https://music.apple.com/gb/artist/wounder/1662142529">apple music</a>
       <a href="https://soundcloud.com/wounder00">soundcloud</a>
       <a href="https://wounder00.bandcamp.com/music">bandcamp</a>
       <a href="https://www.instagram.com/__wounder">instagram</a>
       <a href="https://youtube.com/@wounder00?si=sAOxNVOzxNMnMEqZ">youtube</a>
-    </nav>
-  </header>
+  </nav>
 
   <main class="layout">
     <aside class="info-column">
