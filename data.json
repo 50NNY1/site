@@ -1,0 +1,39 @@
+{
+  "links": [
+    { "label": "spotify", "url": "https://open.spotify.com/artist/0d8b1YHXtpdqPSTKA00WAX?si=JN4xOFp0RN6OsfUXtq12ig" },
+    { "label": "apple music", "url": "https://music.apple.com/gb/artist/wounder/1662142529" },
+    { "label": "soundcloud", "url": "https://soundcloud.com/wounder00" },
+    { "label": "bandcamp", "url": "https://wounder00.bandcamp.com/music" },
+    { "label": "instagram", "url": "https://www.instagram.com/__wounder" },
+    { "label": "youtube", "url": "https://youtube.com/@wounder00?si=sAOxNVOzxNMnMEqZ" }
+  ],
+  "dates": [
+    { "text": "15/01/27, venue mot, london", "url": "https://ra.co/events/2589664" },
+    { "text": "21/01/27, vespers, london", "url": "https://ra.co/events/2612207" },
+    { "text": "(tba) 25/02/27, ormside, london", "url": null },
+    { "text": "(tba) april 2027, ormside, london", "url": null },
+    { "text": "(tba) june 2027, haute loire, france", "url": null },
+    { "text": "(tba) july 2027, prague, czechia", "url": null }
+  ],
+  "releases": [
+    { "text": "(tba) repressor (2027)", "url": null },
+    { "text": "endless coil into upward abyss (2026)", "url": "https://ffm.to/eciua" },
+    { "text": "builder (2025)", "url": "https://ffm.to/builder" },
+    { "text": "i never said i didn't mean it (2025)", "url": "https://ffm.to/i-never-said-that-i-didnt-mean-it" },
+    { "text": "flight of the mucus seed (2023)", "url": "https://ffm.to/flight-of-the-mucus-seed" }
+  ],
+  "mixes": [
+    { "text": "11/11/26, turmeric w/ the twins & wounder", "url": "https://www.nts.live/shows/the-twins/episodes/the-twins-11th-november-2026" },
+    { "text": "30/10/26, endless w/ wounder", "url": "https://www.nts.live/shows/endless/episodes/endless-30th-october-2026" },
+    { "text": "13/04/26, wounder & isaac maxwell", "url": "https://www.nts.live/shows/guests/episodes/wounder-13th-april-2026" }
+  ],
+  "media": [
+    { "type": "image", "src": "top-pic.webp", "alt": "", "caption": null, "artwork": false },
+    { "type": "image", "src": "John_Martin_-_The_Creation_of_Light_c1827_(mezzotint)_-_(MeisterDrucke-644501).webp", "alt": "", "caption": "John Martin (1825), The Creation of Light.", "artwork": true },
+    { "type": "image", "src": "1.webp", "alt": "", "caption": null, "artwork": false },
+    { "type": "iframe", "src": "https://www.youtube.com/embed/8s1JufLCOFg", "title": "" },
+    { "type": "iframe", "src": "https://www.youtube.com/embed/IIiHZSF_GaY?si=yZrhz-6LLlVyKzD3", "title": "" },
+    { "type": "image", "src": "dowland.webp", "alt": "", "caption": "John Downland (1597), The First Book of Songs.", "artwork": true },
+    { "type": "image", "src": "coin.webp", "alt": "", "caption": "Netherlandish Metalwork (15th century), Plate with Pelican in her Piety.", "artwork": true }
+  ]
+}

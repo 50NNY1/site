@@ -77,42 +77,23 @@
   <header class="band-header">
     <img class="band-logo" src="logo.webp" alt="Wounder">
   </header>
-  <nav class="header-links" aria-label="Music platforms">
-    <a href="https://open.spotify.com/artist/0d8b1YHXtpdqPSTKA00WAX?si=JN4xOFp0RN6OsfUXtq12ig">spotify</a>
-    <a href="https://music.apple.com/gb/artist/wounder/1662142529">apple music</a>
-    <a href="https://soundcloud.com/wounder00">soundcloud</a>
-    <a href="https://wounder00.bandcamp.com/music">bandcamp</a>
-    <a href="https://www.instagram.com/__wounder">instagram</a>
-    <a href="https://youtube.com/@wounder00?si=sAOxNVOzxNMnMEqZ">youtube</a>
-  </nav>
+  <nav id="header-links" class="header-links" aria-label="Music platforms"></nav>
 
   <main class="layout">
     <aside class="info-column">
       <section class="info-section">
         <h3 style = "font-weight: normal;">&bull; dates</h3>
-        <p><a href="https://ra.co/events/2589664">
-          15/01/27, venue mot, london</a></p>
-        <p><a href="https://ra.co/events/2612207">21/01/27, vespers, london</a></p>
-        <p>(tba) 25/02/27, ormside, london</p>
-        <p>(tba) april 2027, ormside, london</p>
-        <p>(tba) june 2027, haute loire, france</p>
-        <p>(tba) july 2027, prague, czechia</p>
+        <div id="dates-list"></div>
       </section>
 
       <section class="info-section">
         <h3 style = "font-weight: normal;">&bull; releases</h3>
-        <p>(tba) repressor (2027)</p>
-        <p><a href="https://ffm.to/eciua">endless coil into upward abyss (2026)</a></p>
-        <p><a href="https://ffm.to/builder">builder (2025)</a></p>
-        <p><a href="https://ffm.to/i-never-said-that-i-didnt-mean-it">i never said i didn't mean it (2025)</a></p>
-        <p><a href="https://ffm.to/flight-of-the-mucus-seed">flight of the mucus seed (2023)</a></p>
+        <div id="releases-list"></div>
       </section>
 
       <section class="info-section">
         <h3 style = "font-weight: normal;">&bull; mixes</h3>
-        <p><a href="https://www.nts.live/shows/the-twins/episodes/the-twins-11th-november-2026">11/11/26, turmeric w/ the twins & wounder</a></p>
-        <p><a href="https://www.nts.live/shows/endless/episodes/endless-30th-october-2026">30/10/26, endless w/ wounder</a></p>
-        <p><a href="https://www.nts.live/shows/guests/episodes/wounder-13th-april-2026">13/04/26, wounder & isaac maxwell</a></p>
+        <div id="mixes-list"></div>
       </section>
 
       <section class="info-section">
@@ -128,46 +109,101 @@
       </nav>
     </aside>
 
-    <div class="media-column">
-      <img class="photo" src="top-pic.webp" alt="">
-      <img class="photo artwork" src="John_Martin_-_The_Creation_of_Light_c1827_(mezzotint)_-_(MeisterDrucke-644501).jpg" alt="">
-      <p class="photo-caption artwork">John Martin (1825), The Creation of Light.</p>
-      <img class="photo" src="1.webp" alt="">
-      <iframe src="https://www.youtube.com/embed/8s1JufLCOFg" title="" allowfullscreen></iframe>
-      <iframe src="https://www.youtube.com/embed/IIiHZSF_GaY?si=yZrhz-6LLlVyKzD3" title=""  allowfullscreen></iframe>
-      <img class="photo artwork" src="dowland.webp" alt="">
-      <p class="photo-caption artwork">John Downland (1597), The First Book of Songs.</p>
-      <img class="photo artwork" src="coin.webp" alt="">
-      <p class="photo-caption artwork">Netherlandish Metalwork (15th century), Plate with Pelican in her Piety.</p>
-
-
-    </div>
+    <div id="media-column" class="media-column"></div>
   </main>
   <script>
-    const images = Array.from(document.images);
-    let pending = images.filter((img) => !img.complete).length;
-    const revealPage = () => {
-      window.clearTimeout(fallback);
-      document.body.classList.remove("preload");
-    };
-    const fallback = window.setTimeout(revealPage, 1700);
-
-    if (pending === 0) {
-      revealPage();
-    } else {
-      images.forEach((img) => {
-        if (img.complete) return;
-        let settled = false;
-        const onSettled = () => {
-          if (settled) return;
-          settled = true;
-          pending -= 1;
-          if (pending === 0) revealPage();
-        };
-        img.addEventListener("load", onSettled, { once: true });
-        img.addEventListener("error", onSettled, { once: true });
+    const renderLinks = (items) => {
+      const container = document.getElementById("header-links");
+      items.forEach(({ label, url }) => {
+        const link = document.createElement("a");
+        link.href = url;
+        link.textContent = label;
+        container.append(link);
       });
-    }
+    };
+    const renderEntries = (containerId, items) => {
+      const container = document.getElementById(containerId);
+      items.forEach(({ text, url }) => {
+        const paragraph = document.createElement("p");
+        if (url) {
+          const link = document.createElement("a");
+          link.href = url;
+          link.textContent = text;
+          paragraph.append(link);
+        } else {
+          paragraph.textContent = text;
+        }
+        container.append(paragraph);
+      });
+    };
+    const renderMedia = (items) => {
+      const container = document.getElementById("media-column");
+      items.forEach((item) => {
+        if (item.type === "iframe") {
+          const iframe = document.createElement("iframe");
+          iframe.src = item.src;
+          iframe.title = item.title;
+          iframe.allowFullscreen = true;
+          container.append(iframe);
+          return;
+        }
+
+        const image = document.createElement("img");
+        image.className = item.artwork ? "photo artwork" : "photo";
+        image.src = item.src;
+        image.alt = item.alt;
+        container.append(image);
+        if (item.caption) {
+          const caption = document.createElement("p");
+          caption.className = item.artwork ? "photo-caption artwork" : "photo-caption";
+          caption.textContent = item.caption;
+          container.append(caption);
+        }
+      });
+    };
+
+    fetch("data.json")
+      .then((response) => {
+        if (!response.ok) throw new Error(`Failed to load data.json: ${response.status}`);
+        return response.json();
+      })
+      .then((data) => {
+        renderLinks(data.links);
+        renderEntries("dates-list", data.dates);
+        renderEntries("releases-list", data.releases);
+        renderEntries("mixes-list", data.mixes);
+        renderMedia(data.media);
+
+        const images = Array.from(document.images);
+        let pending = images.filter((img) => !img.complete).length;
+        let fallback;
+        const revealPage = () => {
+          window.clearTimeout(fallback);
+          document.body.classList.remove("preload");
+        };
+        fallback = window.setTimeout(revealPage, 1700);
+
+        if (pending === 0) {
+          revealPage();
+        } else {
+          images.forEach((img) => {
+            if (img.complete) return;
+            let settled = false;
+            const onSettled = () => {
+              if (settled) return;
+              settled = true;
+              pending -= 1;
+              if (pending === 0) revealPage();
+            };
+            img.addEventListener("load", onSettled, { once: true });
+            img.addEventListener("error", onSettled, { once: true });
+          });
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+        document.body.classList.remove("preload");
+      });
   </script>
 </body>
 </html>
