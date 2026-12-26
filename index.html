@@ -49,19 +49,11 @@
       body { display: flex; flex-direction: column; padding: 1.5rem 1rem; margin: 0 auto; overflow-x: hidden; }
       .layout, .info-column, .media-column { width: 100%; max-width: 100%; min-width: 0; overflow-x: hidden; }
       .layout { display: contents; text-align: center; }
-      .band-header { order: 1; container-type: inline-size; }
-      .header-links { order: 2; }
+      .band-header { container-type: inline-size; }
       .info-column { display: contents; }
-      .info-column > .info-section:first-child { order: 3; }
-      .info-column > .info-section:nth-child(2) { order: 4; }
-      .info-column > .info-section:nth-child(3) { order: 5; }
-      .info-column > .info-section:nth-child(4) { order: 10; }
-      .info-column > nav { order: 11; }
       .media-column { display: contents; }
-      .media-column > .photo:first-child { order: 2; }
-      .media-column > .photo:not(:first-child), .media-column > iframe { order: 5; }
-      .media-column > .photo-caption { order: 5; margin: -0.5rem auto 1rem; }
-      .media-column > iframe ~ .photo:not(:first-child), .media-column > iframe ~ .photo-caption, .media-column > .photo.artwork, .media-column > .photo-caption.artwork { order: 9; }
+      .photo-caption { margin: -0.5rem auto 1rem; }
+      [data-mobile-order] { order: var(--mobile-order); }
       .header-links {
         width: 100%;
         justify-content: center;
@@ -81,29 +73,29 @@
   </style>
 </head>
 <body class="preload">
-  <header class="band-header">
+  <header class="band-header" data-mobile-order="1">
     <img class="band-logo" src="logo.webp" alt="Wounder">
   </header>
-  <nav id="header-links" class="header-links" aria-label="Music platforms"></nav>
+  <nav id="header-links" class="header-links" aria-label="Music platforms" data-mobile-order="2"></nav>
 
   <main class="layout">
     <aside class="info-column">
-      <section class="info-section">
+      <section class="info-section" data-mobile-order="3">
         <h3 style = "font-weight: normal;">&bull; dates</h3>
         <div id="dates-list"></div>
       </section>
 
-      <section class="info-section">
+      <section class="info-section" data-mobile-order="4">
         <h3 style = "font-weight: normal;">&bull; releases</h3>
         <div id="releases-list"></div>
       </section>
 
-      <section class="info-section">
+      <section class="info-section" data-mobile-order="5">
         <h3 style = "font-weight: normal;">&bull; mixes</h3>
         <div id="mixes-list"></div>
       </section>
 
-      <section class="info-section">
+      <section class="info-section" data-mobile-order="11">
         <form action="https://app.kit.com/forms/10377816/subscriptions" method="post" class="mailing-form">
           <label for="mailing-email">mailing list, type your email: <span class="req">(required)</span></label>
           <input id="mailing-email" type="email" name="email_address" required />
@@ -111,7 +103,7 @@
         </form>
       </section>
 
-      <nav class="info-section" aria-label="Links">
+      <nav class="info-section" aria-label="Links" data-mobile-order="12">
         <p><a href="mailto:mgmt@wounder.org">contact</a></p>
       </nav>
     </aside>
@@ -143,6 +135,23 @@
         container.append(paragraph);
       });
     };
+    const setMobileOrder = (element, mobileOrder) => {
+      if (!Number.isInteger(mobileOrder)) {
+        throw new TypeError(`Invalid mobileOrder: ${mobileOrder}`);
+      }
+      element.dataset.mobileOrder = String(mobileOrder);
+    };
+
+    const applyMobileOrder = () => {
+      document.querySelectorAll("[data-mobile-order]").forEach((element) => {
+        const mobileOrder = Number(element.dataset.mobileOrder);
+        if (!Number.isInteger(mobileOrder)) {
+          throw new TypeError(`Invalid mobileOrder: ${element.dataset.mobileOrder}`);
+        }
+        element.style.setProperty("--mobile-order", String(mobileOrder));
+      });
+    };
+
     const renderMedia = (items) => {
       const container = document.getElementById("media-column");
       items.forEach((item) => {
@@ -151,6 +160,7 @@
           iframe.src = item.src;
           iframe.title = item.title;
           iframe.allowFullscreen = true;
+          setMobileOrder(iframe, item.mobileOrder);
           container.append(iframe);
           return;
         }
@@ -159,11 +169,13 @@
         image.className = item.artwork ? "photo artwork" : "photo";
         image.src = item.src;
         image.alt = item.alt;
+        setMobileOrder(image, item.mobileOrder);
         container.append(image);
         if (item.caption) {
           const caption = document.createElement("p");
           caption.className = item.artwork ? "photo-caption artwork" : "photo-caption";
           caption.textContent = item.caption;
+          setMobileOrder(caption, item.mobileOrder);
           container.append(caption);
         }
       });
@@ -180,6 +192,7 @@
         renderEntries("releases-list", data.releases);
         renderEntries("mixes-list", data.mixes);
         renderMedia(data.media);
+        applyMobileOrder();
 
         const images = Array.from(document.images);
         let pending = images.filter((img) => !img.complete).length;
