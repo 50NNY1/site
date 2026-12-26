@@ -62,7 +62,14 @@
       .media-column > .photo:not(:first-child), .media-column > iframe { order: 5; }
       .media-column > .photo-caption { order: 5; margin: -0.5rem auto 1rem; }
       .media-column > iframe ~ .photo:not(:first-child), .media-column > iframe ~ .photo-caption, .media-column > .photo.artwork, .media-column > .photo-caption.artwork { order: 9; }
-      .header-links { width: 97%; justify-content: space-between; flex-wrap: nowrap; white-space: nowrap; gap: 0; font-size: clamp(10px, 3.2vw, 12px); font-size: clamp(10px, 3.3cqi, 22px); }
+      .header-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        white-space: nowrap;
+        gap: 0.4rem 0.85rem;
+        font-size: clamp(11px, 3.1vw, 13px);
+      }
       .photo, img, iframe { width: 100%; max-width: 100%; height: auto; display: block; margin: 0 auto 1.5rem; }
       iframe.soundcloud-embed { height: 166px; }
       .info-section { margin-bottom: 1.5rem; }
