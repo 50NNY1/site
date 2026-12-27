@@ -113,17 +113,19 @@
   <script>
     const renderLinks = (items) => {
       const container = document.getElementById("header-links");
-      items.forEach(({ label, url }) => {
+      items.forEach(({ label, url, bold }) => {
         const link = document.createElement("a");
         link.href = url;
         link.textContent = label;
+        if (typeof bold === "boolean") link.style.fontWeight = bold ? "bold" : "normal";
         container.append(link);
       });
     };
     const renderEntries = (containerId, items) => {
       const container = document.getElementById(containerId);
-      items.forEach(({ text, url }) => {
+      items.forEach(({ text, url, bold }) => {
         const paragraph = document.createElement("p");
+        if (typeof bold === "boolean") paragraph.style.fontWeight = bold ? "bold" : "normal";
         if (url) {
           const link = document.createElement("a");
           link.href = url;
@@ -175,6 +177,7 @@
           const caption = document.createElement("p");
           caption.className = item.artwork ? "photo-caption artwork" : "photo-caption";
           caption.textContent = item.caption;
+          if (typeof item.bold === "boolean") caption.style.fontWeight = item.bold ? "bold" : "normal";
           setMobileOrder(caption, item.mobileOrder);
           container.append(caption);
         }

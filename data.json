@@ -16,7 +16,7 @@
     { "text": "(tba) july 2027, prague, czechia", "url": null }
   ],
   "releases": [
-    { "text": "(tba) repressor (2027)", "url": null },
+    { "text": "(tba) repressor (2027)", "url": null, "bold": true },
     { "text": "endless coil into upward abyss (2026)", "url": "https://ffm.to/eciua" },
     { "text": "builder (2025)", "url": "https://ffm.to/builder" },
     { "text": "i never said i didn't mean it (2025)", "url": "https://ffm.to/i-never-said-that-i-didnt-mean-it" },
